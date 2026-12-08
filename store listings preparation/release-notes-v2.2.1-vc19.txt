@@ -1,0 +1,17 @@
+Release notes ("What's new") for Snippy 2.2.1 — versionCode 19
+Paste into Play Console → release → Release notes. Limit: 500 characters per language.
+
+------------------------------------------------------------------
+<en-US>
+• Fixed home-screen widgets where snippets could look misaligned or cut off, and taps could hit the wrong snippet
+</en-US>
+
+------------------------------------------------------------------
+<ar>
+• إصلاح أدوات الشاشة الرئيسية التي قد تظهر فيها المقتطفات غير محاذية أو مقصوصة، وقد تصيب النقرة مقتطفًا آخر
+</ar>
+
+------------------------------------------------------------------
+<es-ES>
+• Corregidos los widgets de la pantalla de inicio en los que los fragmentos podían verse desalineados o recortados, y un toque podía abrir otro fragmento
+</es-ES>
