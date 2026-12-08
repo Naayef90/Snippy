@@ -18,3 +18,6 @@ secrets/
 
 # Account backup codes (never commit)
 backup code/
+
+# Local AAB builds
+The App aab format/
