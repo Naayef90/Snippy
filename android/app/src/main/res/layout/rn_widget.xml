@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Overrides react-native-android-widget's root layout. Some launchers (Honor)
+     report a few dp more height than they give the widget, so the drawn image
+     got clipped at the bottom. fitCenter shrinks it to fit instead; when the
+     reported size is right, nothing changes. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -10,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@android:color/transparent"
-        android:scaleType="matrix" />
+        android:scaleType="fitCenter" />
 
     <FrameLayout
         android:id="@+id/rn_widget_clickable_container"
@@ -21,5 +25,4 @@
         android:id="@+id/rn_widget_collection_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
-
 </FrameLayout>

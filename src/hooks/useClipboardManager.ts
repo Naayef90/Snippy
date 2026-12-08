@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import { AppState } from 'react-native';
-import * as Clipboard from 'expo-clipboard';
+import { copyTextToClipboard } from '../utils/nativeModules';
 import * as Haptics from 'expo-haptics';
 import i18n from 'i18next';
 
@@ -29,7 +29,7 @@ export function useClipboardManager() {
       pendingRef.current = content;
 
       try {
-        await Clipboard.setStringAsync(pendingRef.current);
+        await copyTextToClipboard(pendingRef.current);
         await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
         return { success: true };
       } catch (err) {

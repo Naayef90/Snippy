@@ -1,4 +1,5 @@
 import { NativeModules } from 'react-native';
+import * as Clipboard from 'expo-clipboard';
 import i18n, { currentLanguage, isRTLLanguage } from '../i18n';
 import type en from '../i18n/locales/en';
 import type { Snippet } from '../types';
@@ -35,6 +36,7 @@ interface LaunchActivityInterface {
   openApp(url: string): void;
   getInstalledApps(packages: string[]): Promise<InstalledApp[]>;
   playSaveSound(): void;
+  copyText(text: string): Promise<void>;
 }
 
 export const AndroidToast: AndroidToastInterface =
@@ -50,7 +52,16 @@ export const LaunchActivity: LaunchActivityInterface =
     openApp: () => {},
     getInstalledApps: async () => [],
     playSaveSound: () => {},
+    copyText: (text: string) => Clipboard.setStringAsync(text).then(() => {}),
   };
+
+/**
+ * Copies text to the clipboard. With app lock on it is marked sensitive, so
+ * Android 13+ doesn't show it in the "copied" preview or keyboard suggestions.
+ */
+export function copyTextToClipboard(text: string): Promise<void> {
+  return LaunchActivity.copyText(text);
+}
 
 /** Every string the native "Copy as…" popup shows, in the current language. */
 export function nativeCopyChoiceStrings(): Record<string, string> {

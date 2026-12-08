@@ -368,8 +368,7 @@ class CopyChoiceActivity : AppCompatActivity() {
 
     private fun copyText(text: String) {
         if (text.isBlank()) return
-        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("snippet", text))
+        SecureWindow.copy(this, ClipData.newPlainText("snippet", text))
     }
 
     private fun copyImage(rawUri: String) {
@@ -378,8 +377,7 @@ class CopyChoiceActivity : AppCompatActivity() {
             val file = File(rawUri.removePrefix("file://"))
             if (!file.exists()) { toast(str("imageNotFound", "Image not found")); return }
             val uri: Uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
-            val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            cm.setPrimaryClip(ClipData.newUri(contentResolver, "snippet_image", uri))
+            SecureWindow.copy(this, ClipData.newUri(contentResolver, "snippet_image", uri))
             toast(str("imageCopied", "Image copied!"))
         } catch (_: Exception) {
             toast(str("imageCopyFailed", "Could not copy image"))

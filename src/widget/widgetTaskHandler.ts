@@ -4,7 +4,7 @@ import * as FileSystem from 'expo-file-system';
 import { MMKV } from 'react-native-mmkv';
 import { parseSnippetArray } from '../utils/validation';
 import i18n from '../i18n';
-import { AndroidToast, LaunchActivity, needsCopyChoice, openCopyChoice } from '../utils/nativeModules';
+import { AndroidToast, LaunchActivity, copyTextToClipboard, needsCopyChoice, openCopyChoice } from '../utils/nativeModules';
 import { LockStorage, WIDGET_UNLOCK_HOST } from '../storage/LockStorage';
 import { SnippetWidget } from './SnippetWidget';
 import { WIDGETS } from './widgetConfig';
@@ -64,7 +64,7 @@ registerWidgetTaskHandler(async (event) => {
       openCopyChoice(data);
     } else if (type === 'text') {
       if (data.content) {
-        await Clipboard.setStringAsync(data.content);
+        await copyTextToClipboard(data.content);
         AndroidToast.show(i18n.t('widget.copied'));
       }
     } else if (type === 'image') {

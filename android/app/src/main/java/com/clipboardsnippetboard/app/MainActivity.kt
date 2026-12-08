@@ -3,6 +3,7 @@ import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build
 import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
@@ -21,6 +22,9 @@ class MainActivity : ReactActivity() {
     SplashScreenManager.registerOnActivity(this)
     // @generated end expo-splashscreen
     super.onCreate(null)
+    // Draw behind the system bars on every Android version, not just 15+.
+    // The JS screens already pad themselves with safe-area insets.
+    enableEdgeToEdge()
     // App lock: keep Snippy out of the recents preview and screenshots.
     SecureWindow.apply(this)
   }

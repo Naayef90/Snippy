@@ -6,10 +6,11 @@ import {
   TestIds,
 } from 'react-native-google-mobile-ads';
 import { useInAppBilling } from '../../hooks/useInAppBilling';
+import { canRequestAds } from '../../services/AdConsent';
 
 const BANNER_AD_UNIT_ID = __DEV__
   ? TestIds.ADAPTIVE_BANNER
-  : 'ca-app-pub-5218574173760069/3961887771';
+  : 'ca-app-pub-5218574173760069/4484721554';
 
 /**
  * Renders an adaptive smart banner docked to the bottom of the screen.
@@ -31,7 +32,7 @@ export function BannerAdContainer() {
     };
   }, []);
 
-  if (isAdsRemoved || adFailed) {
+  if (isAdsRemoved || adFailed || !canRequestAds()) {
     return null;
   }
 

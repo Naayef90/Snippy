@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { LaunchActivity } from './src/utils/nativeModules';
 import { initializeMMKV } from './src/storage/mmkvInstance';
 import { BillingStorage } from './src/storage/BillingStorage';
+import { gatherAdConsent } from './src/services/AdConsent';
 import { ThemeProvider, useTheme } from './src/context/ThemeContext';
 import { Typography } from './src/utils/theme';
 import { SnippetProvider } from './src/context/SnippetContext';
@@ -49,6 +50,8 @@ export default function App() {
           setBootState('no-internet');
           return;
         }
+        // EU/UK consent (Google UMP) must come before any ad request.
+        if (await gatherAdConsent()) void mobileAds().initialize();
       }
 
       setBootState('ready');

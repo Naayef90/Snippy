@@ -3,6 +3,7 @@ import {
   AdEventType,
   TestIds,
 } from 'react-native-google-mobile-ads';
+import { canRequestAds } from './AdConsent';
 
 /**
  * Isolated singleton that tracks write-operation counts and presents an
@@ -17,7 +18,7 @@ import {
  */
 const INTERSTITIAL_AD_UNIT_ID = __DEV__
   ? TestIds.INTERSTITIAL
-  : 'ca-app-pub-5218574173760069/9229536646';
+  : 'ca-app-pub-5218574173760069/1120578654';
 
 const WRITE_THRESHOLD = 3;
 
@@ -47,7 +48,7 @@ class AdScheduler {
   }
 
   initialize(): void {
-    if (this.enabled) return;
+    if (this.enabled || !canRequestAds()) return;
     this.enabled = true;
 
     this.unsubscribeLoaded = this.ad.addAdEventListener(

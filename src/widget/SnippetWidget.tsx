@@ -277,6 +277,11 @@ export function SnippetWidget({ snippets, variant = 'list', width, height }: Sni
       >
         {list.length === 0 ? (
           <Empty c={c} compact />
+        ) : list.length === 1 ? (
+          // A lone row in a ListWidget sticks to the top; center it instead.
+          <FlexWidget style={{ flex: 1, height: 'match_parent', justifyContent: 'center' }}>
+            <SnippetRow snippet={list[0]} c={c} dense compact={compact} />
+          </FlexWidget>
         ) : (
           <FlexWidget style={{ flex: 1, height: 'match_parent' }}>
             <ListWidget style={{ width: 'match_parent', height: 'match_parent' }}>

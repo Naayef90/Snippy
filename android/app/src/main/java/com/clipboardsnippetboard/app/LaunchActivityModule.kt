@@ -62,6 +62,17 @@ class LaunchActivityModule(
         try { reactContext.startActivity(intent) } catch (_: Exception) { }
     }
 
+    /** Copies text; marked sensitive while app lock is on (see SecureWindow.copy). */
+    @ReactMethod
+    fun copyText(text: String, promise: Promise) {
+        try {
+            SecureWindow.copy(reactContext, android.content.ClipData.newPlainText("snippet", text))
+            promise.resolve(null)
+        } catch (e: Exception) {
+            promise.reject("copy_failed", e)
+        }
+    }
+
     /** Short chime after saving a snippet. Silent when the phone is on silent or vibrate. */
     @ReactMethod
     fun playSaveSound() {

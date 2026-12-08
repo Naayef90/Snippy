@@ -215,6 +215,9 @@ const ar = {
     version: 'الإصدار',
     privacy: 'سياسة الخصوصية',
     privacySub: 'كيف نتعامل مع بياناتك',
+    adPrivacy: 'خيارات خصوصية الإعلانات',
+    adPrivacySub: 'غيّر موافقتك على الإعلانات',
+    adPrivacyFailed: 'تعذّر فتح خيارات خصوصية الإعلانات',
   },
 
   lock: {

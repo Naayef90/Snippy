@@ -1,0 +1,46 @@
+App Name:
+Snippy – Snippet Manager
+
+--------------------------------------------------------------------------------------------------------------------------------------
+short description:
+Save, organize & copy text snippets instantly. One tap from your home screen.
+
+--------------------------------------------------------------------------------------------------------------------------------------
+Full description:
+Snippy is a fast, private clipboard snippet manager built for convenience.
+
+Stop retyping the same text over and over. Save anything you use daily (addresses, message templates, code snippets, links, or any other text) and copy it with a single tap.
+
+🗂 ORGANIZE YOUR SNIPPETS
+• Create as many snippets as you like
+• Add titles, categories and colours for quick scanning
+• Attach an image to a snippet from your gallery or camera
+• Instantly search through your saved snippets
+
+📌 HOME SCREEN WIDGETS
+• Six widget sizes: Mini, Slim, Square, Standard, Wide and Large
+• See your snippets directly on your home screen
+• Tap any snippet in the widget to copy it instantly, no need to open the app
+
+🔒 PRIVATE BY DESIGN
+• All snippets stay on your device. Nothing is uploaded to any server
+• No account, no login, no cloud sync
+• Your snippets are excluded from device backups
+
+⚡ BUILT FOR SPEED
+• Tap to copy, or share a snippet to any app
+• Snappy, smooth interface with no bloat
+• Works fully offline
+
+Snippy is free and supported by ads. Prefer no ads? A one-time "Remove Ads" purchase turns them off for good, and you can restore it on a new phone with the same Google account.
+
+Snippy never reads your clipboard in the background, never accesses other apps' clipboard content, and never uploads your snippets anywhere. The camera and photo library are used only when you choose to attach an image.
+
+Note: snippets are meant for everyday text. Please don't store passwords or other sensitive secrets in Snippy; use a dedicated password manager for those.
+
+------------------------------------------------------------------------------------------------------------------------------------
+Privacy URL:
+https://naayef90.github.io/clipvault-privacy/
+
+Terms of Service URL:
+https://naayef90.github.io/clipvault-privacy/terms.html

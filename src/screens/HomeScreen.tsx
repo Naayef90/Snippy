@@ -28,7 +28,7 @@ import { Shape, Spacing, Typography } from '../utils/theme';
 import { Icon } from '../components/common/Icon';
 import { IconButton } from '../components/common/IconButton';
 import { readImageAsBase64 } from '../utils/imageStorage';
-import { AndroidToast, LaunchActivity, needsCopyChoice, openCopyChoice } from '../utils/nativeModules';
+import { AndroidToast, LaunchActivity, copyTextToClipboard, needsCopyChoice, openCopyChoice } from '../utils/nativeModules';
 import { getSaveSound } from '../storage/appSettings';
 import { useLock } from '../context/LockContext';
 
@@ -195,7 +195,7 @@ export function HomeScreen() {
           await Clipboard.setImageAsync(await readImageAsBase64(snippet.imageUri));
           AndroidToast.show(t('widget.imageCopied'));
         } else {
-          await Clipboard.setStringAsync(snippet.content);
+          await copyTextToClipboard(snippet.content);
           AndroidToast.show(t('widget.copied'));
         }
         LaunchActivity.moveToBack();
@@ -213,11 +213,7 @@ export function HomeScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.surface }]}>
-      <StatusBar
-        barStyle={isDark ? 'light-content' : 'dark-content'}
-        backgroundColor={colors.surface}
-        translucent={false}
-      />
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
 
       {/* Manual top inset — replaces SafeAreaView which misbehaves on Android */}
       <View style={{ height: topPad }} />

@@ -206,6 +206,9 @@ const en = {
     version: 'Version',
     privacy: 'Privacy Policy',
     privacySub: 'How we handle your data',
+    adPrivacy: 'Ad privacy choices',
+    adPrivacySub: 'Change your ad consent',
+    adPrivacyFailed: 'Could not open ad privacy choices',
   },
 
   lock: {

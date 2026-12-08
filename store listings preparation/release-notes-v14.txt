@@ -1,0 +1,20 @@
+Release notes ("What's new") for Snippy 2.1.0 — versionCode 14
+Paste into Play Console → Production → release → Release notes. Limit: 500 characters per language.
+
+------------------------------------------------------------------
+<en-US>
+• ClipVault is now Snippy
+• New: Remove Ads, a one-time purchase that turns ads off for good. Restore it anytime in Settings
+• Clearer messages if a purchase or restore can't be completed
+• Settings now shows the correct app version
+• Updated for the latest Android versions, plus performance and stability improvements
+</en-US>
+
+------------------------------------------------------------------
+<ar>
+• أصبح ClipVault الآن Snippy
+• جديد: إزالة الإعلانات، شراء لمرة واحدة يوقف الإعلانات نهائياً. يمكنك استعادته في أي وقت من الإعدادات
+• رسائل أوضح عند تعذّر إتمام الشراء أو الاستعادة
+• تعرض الإعدادات الآن رقم الإصدار الصحيح
+• تحديث لأحدث إصدارات أندرويد مع تحسينات في الأداء والثبات
+</ar>

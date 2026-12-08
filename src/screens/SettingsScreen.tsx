@@ -21,7 +21,7 @@ import {
   setLanguagePref,
   type LanguagePref,
 } from '../i18n';
-import { LaunchActivity } from '../utils/nativeModules';
+import { LaunchActivity, copyTextToClipboard } from '../utils/nativeModules';
 import { getSaveSound, setSaveSound } from '../storage/appSettings';
 import { syncWidgetData } from '../services/WidgetBridge';
 import { OptionPickerDialog } from '../components/common/OptionPickerDialog';
@@ -32,12 +32,12 @@ import { useSnippets } from '../context/SnippetContext';
 import { useSnackbar } from '../hooks/useSnackbar';
 import { SnackbarHost } from '../components/common/SnackbarHost';
 import { SnippetStorage } from '../storage/SnippetStorage';
-import * as Clipboard from 'expo-clipboard';
 import Constants from 'expo-constants';
 import { Shape, Spacing, StateLayer, Typography, withAlpha } from '../utils/theme';
 import { Icon, type IconName } from '../components/common/Icon';
 import { IconButton } from '../components/common/IconButton';
 import { PrivacyPolicyScreen } from './PrivacyPolicyScreen';
+import { privacyOptionsRequired, showPrivacyOptions } from '../services/AdConsent';
 
 const APP_VERSION = Constants.expoConfig?.version ?? '';
 
@@ -132,6 +132,20 @@ export function SettingsScreen({ visible, onClose }: SettingsScreenProps) {
     if (visible) void canUseDeviceAuth().then(setDeviceAuthOk);
   }, [visible, canUseDeviceAuth]);
 
+  // EU/UK users must be able to change their ad consent at any time.
+  const [adPrivacyRequired, setAdPrivacyRequired] = useState(false);
+  useEffect(() => {
+    if (visible && !isAdsRemoved) void privacyOptionsRequired().then(setAdPrivacyRequired);
+  }, [visible, isAdsRemoved]);
+
+  const handleAdPrivacy = useCallback(async () => {
+    try {
+      await showPrivacyOptions();
+    } catch {
+      showSnackbar(t('settings.adPrivacyFailed'));
+    }
+  }, [showSnackbar, t]);
+
   useEffect(() => {
     if (!visible) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -208,7 +222,7 @@ export function SettingsScreen({ visible, onClose }: SettingsScreenProps) {
   const handleExport = useCallback(async () => {
     const all = SnippetStorage.getAll();
     const json = JSON.stringify(all, null, 2);
-    await Clipboard.setStringAsync(json);
+    await copyTextToClipboard(json);
     await showSnackbar(t('settings.exported', { count: all.length }), 'success');
   }, [showSnackbar, t]);
 
@@ -459,6 +473,17 @@ export function SettingsScreen({ visible, onClose }: SettingsScreenProps) {
               sublabel={t('settings.privacySub')}
               onPress={() => setPrivacyVisible(true)}
             />
+            {adPrivacyRequired && !isAdsRemoved && (
+              <>
+                <Divider colors={colors} />
+                <SettingsRow
+                  icon="tune"
+                  label={t('settings.adPrivacy')}
+                  sublabel={t('settings.adPrivacySub')}
+                  onPress={() => { void handleAdPrivacy(); }}
+                />
+              </>
+            )}
           </View>
 
           <View style={{ height: 40 }} />

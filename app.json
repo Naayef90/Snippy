@@ -21,7 +21,8 @@
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.READ_CONTACTS"
+        "android.permission.READ_CONTACTS",
+        "android.permission.SYSTEM_ALERT_WINDOW"
       ],
       "allowBackup": false,
       "adaptiveIcon": {
@@ -42,7 +43,7 @@
       [
         "react-native-google-mobile-ads",
         {
-          "androidAppId": "ca-app-pub-5218574173760069~6588051111",
+          "androidAppId": "ca-app-pub-5218574173760069~5906001470",
           "delayAppMeasurementInit": true
         }
       ],
