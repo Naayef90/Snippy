@@ -7,4 +7,5 @@
   <color name="copy_choice_label">#9E9EA8</color>
   <color name="copy_choice_item">#FFFFFF</color>
   <color name="copy_choice_item_accent">#A8B4FF</color>
+  <color name="widget_surface">#F3EDF7</color>
 </resources>

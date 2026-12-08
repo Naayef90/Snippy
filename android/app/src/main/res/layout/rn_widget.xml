@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Overrides react-native-android-widget's root layout. Some launchers (Honor)
-     report a few dp more height than they give the widget, so the drawn image
-     got clipped at the bottom. fitCenter shrinks it to fit instead; when the
-     reported size is right, nothing changes. -->
+<!-- Overrides react-native-android-widget's root layout. The image must stay
+     unscaled (matrix): the snippet list and tap areas are separate views laid
+     over it at fixed offsets, so scaling the image puts them out of line.
+     The rounded surface is the root's background (widget_background), so it
+     still fills the widget when a launcher over-reports the height. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -14,7 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@android:color/transparent"
-        android:scaleType="fitCenter" />
+        android:scaleType="matrix" />
 
     <FrameLayout
         android:id="@+id/rn_widget_clickable_container"

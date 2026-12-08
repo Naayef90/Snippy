@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Transparent: the widget's own rounded M3 surface (SnippetWidget.tsx) draws the background. -->
+<!-- The widget's rounded M3 surface. Drawn here, not in SnippetWidget.tsx's image,
+     so it always fills the space the launcher really gives the widget: some
+     launchers (Honor) report a few dp more height than they give, and an image
+     drawn at the reported size loses its bottom edge. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="@android:color/transparent" />
+    <solid android:color="@color/widget_surface" />
+    <corners android:radius="24dp" />
 </shape>

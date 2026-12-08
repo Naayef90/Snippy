@@ -254,12 +254,12 @@ export function SnippetWidget({ snippets, variant = 'list', width, height }: Sni
   const strip = height !== undefined ? height < STRIP_HEIGHT : variant === 'strip';
   const showHeader = !strip;
 
+  // No surface here: rn_widget.xml's root draws it (widget_background), so it
+  // fits the real widget even when the launcher over-reports the height.
   const root = {
     flexDirection: 'column' as const,
     width: 'match_parent' as const,
     height: 'match_parent' as const,
-    backgroundColor: c.surface,
-    borderRadius: 24,
   };
 
   if (strip) {
