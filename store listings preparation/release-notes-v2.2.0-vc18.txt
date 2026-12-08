@@ -1,0 +1,29 @@
+Release notes ("What's new") for Snippy 2.2.0 — versionCode 18
+Paste into Play Console → release → Release notes. Limit: 500 characters per language.
+
+------------------------------------------------------------------
+<en-US>
+• Back now works properly in Settings and when closing the snippet editor on newer Android versions
+• 1-row widgets keep a single snippet centered, and widgets no longer get cut off on some phones
+• New: Ad privacy choices in Settings (in regions where it's required)
+• While App lock is on, copied snippets are hidden from Android's clipboard preview
+• Stability and security improvements
+</en-US>
+
+------------------------------------------------------------------
+<ar>
+• زر الرجوع يعمل الآن بشكل صحيح في الإعدادات وعند إغلاق محرر المقتطف على إصدارات أندرويد الحديثة
+• أدوات الصف الواحد تعرض المقتطف الوحيد في المنتصف، ولم تعد الأدوات تُقصّ على بعض الهواتف
+• جديد: خيارات خصوصية الإعلانات في الإعدادات (في المناطق التي تتطلب ذلك)
+• عند تفعيل قفل التطبيق، تُخفى المقتطفات المنسوخة من معاينة الحافظة في أندرويد
+• تحسينات في الثبات والأمان
+</ar>
+
+------------------------------------------------------------------
+<es-ES>
+• El botón Atrás ahora funciona bien en Ajustes y al cerrar el editor de fragmentos en las versiones recientes de Android
+• Los widgets de 1 fila centran un único fragmento y ya no se recortan en algunos teléfonos
+• Nuevo: Opciones de privacidad de anuncios en Ajustes (en las regiones donde es obligatorio)
+• Con el bloqueo de la app activado, los fragmentos copiados se ocultan de la vista previa del portapapeles
+• Mejoras de estabilidad y seguridad
+</es-ES>
