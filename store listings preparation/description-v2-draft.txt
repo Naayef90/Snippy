@@ -1,0 +1,152 @@
+Snippy – Play Store listing, improved draft (v2)
+Paste into Play Console → Grow users → Store presence → Main store listing (per language).
+Limits: short description 80 characters, full description 4000 characters.
+What's new compared with the live text: App lock, what the $2.99 purchase is,
+that the free version needs internet, Quick share, Export, and the languages.
+
+======================================================================
+<en-US>
+----------------------------------------------------------------------
+Short description:
+Save text and images you reuse, then copy them in one tap, even from widgets.
+
+----------------------------------------------------------------------
+Full description:
+Snippy is a fast, simple snippet manager for the text and images you use again and again.
+
+Stop retyping the same things. Save addresses, email templates, links, code, quick replies or images, and copy any of them with a single tap.
+
+🗂 ORGANIZE YOUR SNIPPETS
+• Save text, an image, or both in one snippet
+• Give each snippet a title, color and category
+• Pin your favorites to the top
+• Search all your snippets instantly
+
+📌 HOME SCREEN WIDGETS
+• 6 widget sizes, from a 2×1 mini to a full-page 4×4
+• Tap any snippet in a widget to copy it, without opening the app
+• Pinned snippets always show first
+• Widgets follow your phone's light or dark mode
+
+📤 SHARE IN ONE TAP
+• Send a snippet's text and image together to any app
+• Quick share: pick up to 3 apps for a snippet, and send it to them straight from the widget
+• Export all your snippets at once as JSON
+
+🔒 APP LOCK
+• Ask for your fingerprint, face or PIN to open Snippy
+• While locked, widgets show snippet titles only, never the content
+• Copied snippets are hidden from Android's clipboard preview
+
+🛡 PRIVATE BY DESIGN
+• Your snippets are stored only on your device: no account, no login, no cloud sync
+• Snippy writes to your clipboard only when you tap Copy, and never reads your clipboard in the background
+• Snippets are left out of device backups
+
+🎨 MATERIAL 3 DESIGN
+• Clean, modern look with automatic light and dark mode
+• Available in English, Arabic and Spanish
+
+💎 FREE, WITH AN OPTIONAL ONE-TIME UPGRADE
+• Snippy is free and shows non-personalized ads from Google AdMob, so the free version needs an internet connection
+• Remove Ads is a single one-time purchase: no ads, and Snippy works fully offline, forever
+• No subscriptions
+</en-US>
+
+======================================================================
+<ar>
+----------------------------------------------------------------------
+الوصف المختصر:
+احفظ النصوص والصور التي تكررها وانسخها بلمسة واحدة، حتى من الأدوات.
+
+----------------------------------------------------------------------
+الوصف الكامل:
+Snippy مدير مقتطفات سريع وبسيط للنصوص والصور التي تستخدمها مرارًا وتكرارًا.
+
+توقّف عن إعادة كتابة الأشياء نفسها. احفظ العناوين وقوالب البريد الإلكتروني والروابط والأكواد والردود السريعة أو الصور، وانسخ أيًّا منها بلمسة واحدة.
+
+🗂 نظّم مقتطفاتك
+• احفظ نصًّا أو صورة أو كليهما في مقتطف واحد
+• امنح كل مقتطف عنوانًا ولونًا وفئة
+• ثبّت المفضّلة في الأعلى
+• ابحث في كل مقتطفاتك فورًا
+
+📌 أدوات الشاشة الرئيسية
+• 6 أحجام للأدوات، من أداة صغيرة 2×1 إلى صفحة كاملة 4×4
+• المس أي مقتطف في الأداة لنسخه دون فتح التطبيق
+• المقتطفات المثبّتة تظهر أولًا دائمًا
+• تتبع الأدوات الوضع الفاتح أو الداكن في هاتفك
+
+📤 مشاركة بلمسة واحدة
+• أرسل نص المقتطف وصورته معًا إلى أي تطبيق
+• المشاركة السريعة: اختر حتى 3 تطبيقات لكل مقتطف وأرسله إليها مباشرة من الأداة
+• صدّر كل مقتطفاتك دفعة واحدة بصيغة JSON
+
+🔒 قفل التطبيق
+• اطلب بصمة الإصبع أو الوجه أو رمز PIN لفتح Snippy
+• أثناء القفل تعرض الأدوات عناوين المقتطفات فقط، دون المحتوى
+• تُخفى المقتطفات المنسوخة من معاينة الحافظة في أندرويد
+
+🛡 الخصوصية أولًا
+• تُحفظ مقتطفاتك على جهازك فقط: بلا حساب، بلا تسجيل دخول، بلا مزامنة سحابية
+• يكتب Snippy إلى الحافظة فقط عندما تلمس «نسخ»، ولا يقرأ حافظتك في الخلفية أبدًا
+• لا تُضمَّن المقتطفات في النسخ الاحتياطي للجهاز
+
+🎨 تصميم Material 3
+• مظهر عصري ونظيف مع وضع فاتح وداكن تلقائي
+• متوفر بالعربية والإنجليزية والإسبانية
+
+💎 مجاني، مع ترقية اختيارية لمرة واحدة
+• Snippy مجاني ويعرض إعلانات غير مخصّصة من Google AdMob، لذا تحتاج النسخة المجانية إلى اتصال بالإنترنت
+• «إزالة الإعلانات» عملية شراء واحدة لمرة واحدة: بلا إعلانات، ويعمل Snippy دون إنترنت بالكامل وإلى الأبد
+• بلا اشتراكات
+</ar>
+
+======================================================================
+<es-ES>
+----------------------------------------------------------------------
+Descripción breve:
+Guarda textos e imágenes que repites y cópialos con un toque, también en widgets
+
+----------------------------------------------------------------------
+Descripción completa:
+Snippy es un gestor de fragmentos rápido y sencillo para los textos e imágenes que usas una y otra vez.
+
+Deja de escribir lo mismo. Guarda direcciones, plantillas de correo, enlaces, código, respuestas rápidas o imágenes, y copia cualquiera de ellos con un solo toque.
+
+🗂 ORGANIZA TUS FRAGMENTOS
+• Guarda texto, una imagen o ambos en un mismo fragmento
+• Ponle a cada fragmento un título, un color y una categoría
+• Fija tus favoritos arriba
+• Busca en todos tus fragmentos al instante
+
+📌 WIDGETS PARA LA PANTALLA DE INICIO
+• 6 tamaños de widget, desde un mini de 2×1 hasta una página completa de 4×4
+• Toca cualquier fragmento del widget para copiarlo, sin abrir la app
+• Los fragmentos fijados aparecen siempre primero
+• Los widgets siguen el modo claro u oscuro de tu teléfono
+
+📤 COMPARTE CON UN TOQUE
+• Envía el texto y la imagen de un fragmento juntos a cualquier app
+• Compartir rápido: elige hasta 3 apps para un fragmento y envíaselo directamente desde el widget
+• Exporta todos tus fragmentos a la vez en formato JSON
+
+🔒 BLOQUEO DE LA APP
+• Pide tu huella, tu rostro o tu PIN para abrir Snippy
+• Con el bloqueo activado, los widgets solo muestran los títulos, nunca el contenido
+• Los fragmentos copiados se ocultan de la vista previa del portapapeles de Android
+
+🛡 PRIVADO POR DISEÑO
+• Tus fragmentos se guardan solo en tu dispositivo: sin cuenta, sin inicio de sesión, sin sincronización en la nube
+• Snippy solo escribe en el portapapeles cuando tocas Copiar y nunca lee tu portapapeles en segundo plano
+• Los fragmentos no se incluyen en las copias de seguridad del dispositivo
+
+🎨 DISEÑO MATERIAL 3
+• Aspecto limpio y moderno con modo claro y oscuro automático
+• Disponible en español, inglés y árabe
+
+💎 GRATIS, CON UNA MEJORA OPCIONAL DE PAGO ÚNICO
+• Snippy es gratis y muestra anuncios no personalizados de Google AdMob, por eso la versión gratuita necesita conexión a internet
+• Quitar anuncios es una única compra: sin anuncios y Snippy funciona totalmente sin conexión, para siempre
+• Sin suscripciones
+</es-ES>
