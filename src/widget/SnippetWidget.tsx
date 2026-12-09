@@ -79,10 +79,18 @@ function subtitle(snippet: Snippet): string {
   return (snippet.type ?? 'text') === 'image' ? i18n.t('widget.image') : snippet.content;
 }
 
-function SnippetRow({ snippet, c, dense, compact }: { snippet: Snippet; c: WidgetColors; dense?: boolean; compact?: boolean }) {
+function SnippetRow({ snippet, c, dense, compact, rowHeight }: {
+  snippet: Snippet;
+  c: WidgetColors;
+  dense?: boolean;
+  compact?: boolean;
+  /** Fixed row height (dp). The copy button shrinks to fit inside it. */
+  rowHeight?: number;
+}) {
   const type = snippet.type ?? 'text';
   // App lock on: titles only.
   const hideContent = LockStorage.isEnabled();
+  const copySize = Math.min(compact ? 28 : 32, rowHeight !== undefined ? rowHeight - 6 : Infinity);
   return (
     <FlexWidget
       clickAction="COPY_SNIPPET"
@@ -95,7 +103,7 @@ function SnippetRow({ snippet, c, dense, compact }: { snippet: Snippet; c: Widge
         borderRadius: 16,
         paddingLeft: compact ? 10 : 12,
         paddingRight: compact ? 6 : 12,
-        paddingVertical: dense ? 6 : 10,
+        ...(rowHeight !== undefined ? { height: rowHeight } : { paddingVertical: dense ? 6 : 10 }),
       }}
     >
       <FlexWidget
@@ -139,9 +147,9 @@ function SnippetRow({ snippet, c, dense, compact }: { snippet: Snippet; c: Widge
       <FlexWidget
         style={{
           marginLeft: compact ? 4 : 8,
-          width: compact ? 28 : 32,
-          height: compact ? 28 : 32,
-          borderRadius: compact ? 14 : 16,
+          width: copySize,
+          height: copySize,
+          borderRadius: copySize / 2,
           backgroundColor: c.tonal,
           alignItems: 'center',
           justifyContent: 'center',
@@ -226,6 +234,22 @@ const COMPACT_WIDTH = 230;
 /** Below this height (dp) a header doesn't fit, whatever size the widget was added at. */
 const STRIP_HEIGHT = 100;
 
+/** Strip list: space above the first row, gap between rows, and room kept free below
+ *  the second row. The bottom room also absorbs launchers (Honor) that report up to
+ *  ~10dp more height than they give, so two rows still show in full there. */
+const STRIP_TOP = 6;
+const STRIP_GAP = 4;
+const STRIP_BOTTOM = 10;
+const STRIP_ROW_MIN = 28;
+const STRIP_ROW_MAX = 40;
+
+/** Row height that fits two whole rows in a strip of this height. */
+function stripRowHeight(height: number | undefined): number {
+  if (height === undefined) return STRIP_ROW_MIN;
+  const fit = Math.floor((height - STRIP_TOP - STRIP_GAP - STRIP_BOTTOM) / 2);
+  return Math.max(STRIP_ROW_MIN, Math.min(STRIP_ROW_MAX, fit));
+}
+
 /** Open-app button for header-less widgets: sits at the end of the strip. */
 function OpenButton({ c, compact }: { c: WidgetColors; compact?: boolean }) {
   const size = compact ? 28 : 32;
@@ -263,6 +287,7 @@ export function SnippetWidget({ snippets, variant = 'list', width, height }: Sni
   };
 
   if (strip) {
+    const rowHeight = stripRowHeight(height);
     // One row tall: scrollable list with the open-app button at the end.
     return (
       <FlexWidget
@@ -272,7 +297,8 @@ export function SnippetWidget({ snippets, variant = 'list', width, height }: Sni
           alignItems: 'center',
           paddingLeft: compact ? 6 : 8,
           paddingRight: compact ? 4 : 6,
-          paddingVertical: 6,
+          // A list spaces its own rows (STRIP_TOP) and runs to the bottom edge.
+          paddingVertical: list.length > 1 ? 0 : 6,
         }}
       >
         {list.length === 0 ? (
@@ -283,11 +309,13 @@ export function SnippetWidget({ snippets, variant = 'list', width, height }: Sni
             <SnippetRow snippet={list[0]} c={c} dense compact={compact} />
           </FlexWidget>
         ) : (
+          // Rows sized so two fit whole; the list runs to the panel's bottom edge,
+          // so a third row slides under the rounded corner instead of a hard cut.
           <FlexWidget style={{ flex: 1, height: 'match_parent' }}>
             <ListWidget style={{ width: 'match_parent', height: 'match_parent' }}>
               {list.map((s, i) => (
-                <FlexWidget key={s.id} style={{ width: 'match_parent', paddingTop: i === 0 ? 0 : 4 }}>
-                  <SnippetRow snippet={s} c={c} dense compact={compact} />
+                <FlexWidget key={s.id} style={{ width: 'match_parent', paddingTop: i === 0 ? STRIP_TOP : STRIP_GAP }}>
+                  <SnippetRow snippet={s} c={c} dense compact={compact} rowHeight={rowHeight} />
                 </FlexWidget>
               ))}
             </ListWidget>
