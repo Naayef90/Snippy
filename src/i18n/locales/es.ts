@@ -204,6 +204,8 @@ const es = {
     version: 'Versión',
     privacy: 'Política de privacidad',
     privacySub: 'Cómo tratamos tus datos',
+    rate: 'Valora Snippy',
+    rateSub: '¿Te gusta? Una valoración rápida ayuda mucho',
     adPrivacy: 'Opciones de privacidad de anuncios',
     adPrivacySub: 'Cambia tu consentimiento de anuncios',
     adPrivacyFailed: 'No se pudieron abrir las opciones de privacidad de anuncios',

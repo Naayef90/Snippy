@@ -23,6 +23,7 @@ import { CopyChoiceModal } from '../components/features/CopyChoiceModal';
 import { BannerAdContainer } from '../components/features/BannerAdContainer';
 import { SnackbarHost } from '../components/common/SnackbarHost';
 import AdScheduler from '../services/AdScheduler';
+import { recordSuccessfulCopy } from '../services/RatingPrompt';
 import { SettingsScreen } from './SettingsScreen';
 import { Shape, Spacing, Typography } from '../utils/theme';
 import { Icon } from '../components/common/Icon';
@@ -63,11 +64,12 @@ export function HomeScreen() {
     try {
       const b64 = await readImageAsBase64(snippet.imageUri);
       await Clipboard.setImageAsync(b64);
+      recordSuccessfulCopy(pauseLock);
       await showSnackbar(t('home.imageCopied', { title: snippet.title }), 'success');
     } catch {
       await showSnackbar(t('home.imageCopyFailed'), 'error');
     }
-  }, [showSnackbar, t]);
+  }, [showSnackbar, t, pauseLock]);
 
   const handleCopy = useCallback(async (snippet: Snippet) => {
     const type = snippet.type ?? 'text';
@@ -83,20 +85,22 @@ export function HomeScreen() {
     }
 
     const result = await copyToClipboard(snippet.content);
+    if (result.success) recordSuccessfulCopy(pauseLock);
     await showSnackbar(
       result.success ? t('home.copied', { title: snippet.title }) : result.error ?? t('home.copyFailed'),
       result.success ? 'success' : 'error',
     );
-  }, [copyToClipboard, copyImageByUri, showSnackbar, t]);
+  }, [copyToClipboard, copyImageByUri, showSnackbar, t, pauseLock]);
 
   const handleCopyText = useCallback(async () => {
     if (!copyTarget) return;
     const result = await copyToClipboard(copyTarget.content);
+    if (result.success) recordSuccessfulCopy(pauseLock);
     await showSnackbar(
       result.success ? t('home.textCopied', { title: copyTarget.title }) : result.error ?? t('home.copyFailed'),
       result.success ? 'success' : 'error',
     );
-  }, [copyTarget, copyToClipboard, showSnackbar, t]);
+  }, [copyTarget, copyToClipboard, showSnackbar, t, pauseLock]);
 
   const handleCopyImage = useCallback(async () => {
     if (!copyTarget) return;

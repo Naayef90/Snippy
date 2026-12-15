@@ -24,6 +24,7 @@ import {
 import { LaunchActivity, copyTextToClipboard } from '../utils/nativeModules';
 import { getSaveSound, setSaveSound } from '../storage/appSettings';
 import { syncWidgetData } from '../services/WidgetBridge';
+import { openStoreListing } from '../services/RatingPrompt';
 import { OptionPickerDialog } from '../components/common/OptionPickerDialog';
 import { useLock } from '../context/LockContext';
 import { LOCK_TIMEOUTS, type LockTimeout } from '../storage/LockStorage';
@@ -466,6 +467,13 @@ export function SettingsScreen({ visible, onClose }: SettingsScreenProps) {
             <SettingsRow icon="apps" label={t('settings.appName')} value="Snippy" disabled />
             <Divider colors={colors} />
             <SettingsRow icon="info-outline" label={t('settings.version')} value={APP_VERSION} disabled />
+            <Divider colors={colors} />
+            <SettingsRow
+              icon="star-outline"
+              label={t('settings.rate')}
+              sublabel={t('settings.rateSub')}
+              onPress={() => { pauseLock(); void openStoreListing(); }}
+            />
             <Divider colors={colors} />
             <SettingsRow
               icon="privacy-tip"

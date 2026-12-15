@@ -206,6 +206,8 @@ const en = {
     version: 'Version',
     privacy: 'Privacy Policy',
     privacySub: 'How we handle your data',
+    rate: 'Rate Snippy',
+    rateSub: 'Enjoying it? A quick rating helps a lot',
     adPrivacy: 'Ad privacy choices',
     adPrivacySub: 'Change your ad consent',
     adPrivacyFailed: 'Could not open ad privacy choices',
