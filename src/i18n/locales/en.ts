@@ -304,6 +304,13 @@ const en = {
     contactBody:
       'If you have any questions about this Privacy Policy or your data, please contact us at:\n\nhorizenapps@gmail.com',
   },
+  rating: {
+    title: 'Enjoying Snippy?',
+    message: 'If Snippy saves you time, would you rate it on Google Play? It only takes a moment and really helps.',
+    rate: 'Rate',
+    later: 'Later',
+    never: 'No thanks',
+  },
 };
 
 export default en;

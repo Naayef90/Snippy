@@ -1,12 +1,18 @@
-import { Linking } from 'react-native';
-import * as StoreReview from 'expo-store-review';
+import { Alert, Linking } from 'react-native';
+import i18n from 'i18next';
 import { appSettings } from '../storage/appSettings';
 
 /**
- * Asks for a Play Store rating with Google's in-app review sheet, only once the
- * user has clearly found the app useful: copies on several different days.
- * Google decides whether the sheet actually appears and never says if the user
- * rated, so we just space the requests out and carry on either way.
+ * Asks for a Play Store rating with Snippy's own small dialog, only once the
+ * user has clearly found the app useful (copies on several different days).
+ *
+ * - "Rate" opens the Play Store page and we never ask again.
+ * - "No thanks" means never ask again.
+ * - "Later" (or dismissing) asks again after a few days.
+ * - At most MAX_ASKS times in total, and at most once per app session.
+ *
+ * Google's own in-app review sheet can't tell the app whether the user rated,
+ * and Google silently limits how often it shows, so we use a plain dialog.
  */
 
 const PACKAGE = 'com.clipboardsnippetboard.app';
@@ -14,40 +20,49 @@ const PACKAGE = 'com.clipboardsnippetboard.app';
 const COPIES_KEY = 'rating_copies';
 const DAYS_KEY = 'rating_active_days';
 const LAST_DAY_KEY = 'rating_last_day';
-const PROMPTED_AT_KEY = 'rating_prompted_at';
-const PROMPT_COUNT_KEY = 'rating_prompt_count';
+const ASKED_AT_KEY = 'rating_asked_at';
+const ASK_COUNT_KEY = 'rating_ask_count';
+/** Set once the user rated or said "No thanks": never ask again. */
+const DONE_KEY = 'rating_done';
 
 const MIN_COPIES = 5;
 const MIN_ACTIVE_DAYS = 3;
-const MIN_DAYS_BETWEEN_PROMPTS = 90;
-const MAX_PROMPTS = 3;
-/** Lets the "Copied" snackbar show before the sheet slides up. */
-const PROMPT_DELAY_MS = 1500;
+const DAYS_BETWEEN_ASKS = 3;
+const MAX_ASKS = 4;
+/** Lets the "Copied" snackbar show before the dialog appears. */
+const ASK_DELAY_MS = 1500;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+let askedThisSession = false;
 
 function today(): string {
   const d = new Date();
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 }
 
-function shouldPrompt(): boolean {
+function markDone(): void {
+  appSettings.set(DONE_KEY, true);
+}
+
+function shouldAsk(): boolean {
+  if (askedThisSession || appSettings.getBoolean(DONE_KEY)) return false;
   const copies = appSettings.getNumber(COPIES_KEY) ?? 0;
   const days = appSettings.getNumber(DAYS_KEY) ?? 0;
-  const count = appSettings.getNumber(PROMPT_COUNT_KEY) ?? 0;
-  const last = appSettings.getNumber(PROMPTED_AT_KEY) ?? 0;
+  const count = appSettings.getNumber(ASK_COUNT_KEY) ?? 0;
+  const last = appSettings.getNumber(ASKED_AT_KEY) ?? 0;
   return (
     copies >= MIN_COPIES &&
     days >= MIN_ACTIVE_DAYS &&
-    count < MAX_PROMPTS &&
-    Date.now() - last >= MIN_DAYS_BETWEEN_PROMPTS * DAY_MS
+    count < MAX_ASKS &&
+    Date.now() - last >= DAYS_BETWEEN_ASKS * DAY_MS
   );
 }
 
 /**
  * Call after every successful copy. Counts the copy and the day, and asks for a
- * rating when the user qualifies. `beforeLeave` runs right before the review
- * sheet opens (it is a Play Store screen, so the app briefly leaves the front).
+ * rating when the user qualifies. `beforeLeave` runs right before the Play Store
+ * opens, so the app lock doesn't kick in on the way back.
  */
 export function recordSuccessfulCopy(beforeLeave?: () => void): void {
   try {
@@ -57,30 +72,42 @@ export function recordSuccessfulCopy(beforeLeave?: () => void): void {
       appSettings.set(LAST_DAY_KEY, day);
       appSettings.set(DAYS_KEY, (appSettings.getNumber(DAYS_KEY) ?? 0) + 1);
     }
-    if (!shouldPrompt()) return;
+    if (!shouldAsk()) return;
 
     // Count it now so a quick second copy can't ask twice.
-    appSettings.set(PROMPTED_AT_KEY, Date.now());
-    appSettings.set(PROMPT_COUNT_KEY, (appSettings.getNumber(PROMPT_COUNT_KEY) ?? 0) + 1);
+    askedThisSession = true;
+    appSettings.set(ASKED_AT_KEY, Date.now());
+    appSettings.set(ASK_COUNT_KEY, (appSettings.getNumber(ASK_COUNT_KEY) ?? 0) + 1);
 
     setTimeout(() => {
-      void (async () => {
-        try {
-          if (!(await StoreReview.isAvailableAsync())) return;
-          beforeLeave?.();
-          await StoreReview.requestReview();
-        } catch {
-          // The review sheet is best-effort; never bother the user about it.
-        }
-      })();
-    }, PROMPT_DELAY_MS);
+      Alert.alert(
+        i18n.t('rating.title'),
+        i18n.t('rating.message'),
+        [
+          { text: i18n.t('rating.never'), style: 'cancel', onPress: markDone },
+          { text: i18n.t('rating.later') },
+          {
+            text: i18n.t('rating.rate'),
+            onPress: () => {
+              beforeLeave?.();
+              void openStoreListing();
+            },
+          },
+        ],
+        { cancelable: true },
+      );
+    }, ASK_DELAY_MS);
   } catch {
     // Rating bookkeeping must never break copying.
   }
 }
 
-/** Opens Snippy's Play Store page, for the "Rate Snippy" item in settings. */
+/**
+ * Opens Snippy's Play Store page. Used by the dialog and by "Rate Snippy" in
+ * settings; either way the user went to rate, so we stop asking.
+ */
 export async function openStoreListing(): Promise<void> {
+  markDone();
   try {
     await Linking.openURL(`market://details?id=${PACKAGE}`);
   } catch {

@@ -312,6 +312,13 @@ const ar = {
     contactBody:
       'إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه أو بياناتك، يُرجى التواصل معنا على:\n\nhorizenapps@gmail.com',
   },
+  rating: {
+    title: 'هل يعجبك Snippy؟',
+    message: 'إذا كان Snippy يوفّر عليك الوقت، هل تقيّمه على Google Play؟ لن يستغرق الأمر سوى لحظة ويساعدنا كثيرًا.',
+    rate: 'قيّم',
+    later: 'لاحقًا',
+    never: 'لا، شكرًا',
+  },
 };
 
 export default ar;

@@ -301,6 +301,13 @@ const es = {
     contactBody:
       'Si tienes preguntas sobre esta Política de privacidad o sobre tus datos, escríbenos a:\n\nhorizenapps@gmail.com',
   },
+  rating: {
+    title: '¿Te gusta Snippy?',
+    message: 'Si Snippy te ahorra tiempo, ¿lo valorarías en Google Play? Solo toma un momento y nos ayuda mucho.',
+    rate: 'Valorar',
+    later: 'Más tarde',
+    never: 'No, gracias',
+  },
 };
 
 export default es;
