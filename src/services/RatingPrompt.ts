@@ -25,9 +25,12 @@ const ASK_COUNT_KEY = 'rating_ask_count';
 /** Set once the user rated or said "No thanks": never ask again. */
 const DONE_KEY = 'rating_done';
 
-const MIN_COPIES = 5;
-const MIN_ACTIVE_DAYS = 3;
-const DAYS_BETWEEN_ASKS = 3;
+// Debug builds use tiny thresholds so the dialog can be seen in a minute
+// (after the 2nd copy, then again on each fresh launch). Release builds keep
+// the real rules.
+const MIN_COPIES = __DEV__ ? 2 : 5;
+const MIN_ACTIVE_DAYS = __DEV__ ? 1 : 3;
+const DAYS_BETWEEN_ASKS = __DEV__ ? 0 : 3;
 const MAX_ASKS = 4;
 /** Lets the "Copied" snackbar show before the dialog appears. */
 const ASK_DELAY_MS = 1500;
