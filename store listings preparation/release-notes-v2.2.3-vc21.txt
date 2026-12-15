@@ -1,0 +1,20 @@
+Release notes ("What's new") for Snippy 2.2.3 — versionCode 21
+Paste into Play Console → release → Release notes. Limit: 500 characters per language.
+
+------------------------------------------------------------------
+<en-US>
+• New "Rate Snippy" option in Settings
+• After you've used Snippy for a few days, it may ask once in a while if you'd like to rate it. Tap "No thanks" and it won't ask again
+</en-US>
+
+------------------------------------------------------------------
+<ar>
+• خيار جديد «قيّم Snippy» في الإعدادات
+• بعد استخدامك لـ Snippy لبضعة أيام، قد يسألك أحيانًا إن كنت ترغب في تقييمه. اضغط «لا، شكرًا» ولن يسألك مرة أخرى
+</ar>
+
+------------------------------------------------------------------
+<es-ES>
+• Nueva opción «Valora Snippy» en Ajustes
+• Tras usar Snippy unos días, puede preguntarte de vez en cuando si quieres valorarlo. Toca «No, gracias» y no volverá a preguntar
+</es-ES>

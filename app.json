@@ -2,7 +2,7 @@
   "expo": {
     "name": "Snippy",
     "slug": "clipboard-snippet-board",
-    "version": "2.2.2",
+    "version": "2.2.3",
     "sdkVersion": "53.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
