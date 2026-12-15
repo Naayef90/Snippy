@@ -1,0 +1,17 @@
+Release notes ("What's new") for Snippy 2.2.2 — versionCode 20
+Paste into Play Console → release → Release notes. Limit: 500 characters per language.
+
+------------------------------------------------------------------
+<en-US>
+• The small one-row widgets (2×1 and 3×1) now show two whole snippets with no half-cut row
+</en-US>
+
+------------------------------------------------------------------
+<ar>
+• أدوات الصف الواحد الصغيرة (2×1 و3×1) تعرض الآن مقتطفين كاملين دون صف مقصوص
+</ar>
+
+------------------------------------------------------------------
+<es-ES>
+• Los widgets pequeños de una fila (2×1 y 3×1) ahora muestran dos fragmentos completos, sin ninguna fila cortada
+</es-ES>
